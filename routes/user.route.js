@@ -1,0 +1,13 @@
+import { Router } from "express";
+import * as c from "../controllers/user.controller.js";
+import { authenticate, roles } from "../middlewares/auth.middleware.js";
+const router = Router();
+router.use(authenticate);
+router.get("/me", c.me);
+router.patch("/me", c.updateProfile);
+router.get("/operators", roles("admin"), c.listOperators);
+router.post("/operators", roles("admin"), c.addOperator);
+router.get("/operators/:id", roles("admin"), c.details);
+router.patch("/operators/:id", roles("admin"), c.editOperator);
+router.delete("/operators/:id", roles("admin"), c.removeOperator);
+export default router;
