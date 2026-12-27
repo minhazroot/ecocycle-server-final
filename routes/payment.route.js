@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { authenticate, roles } from "../middlewares/auth.middleware.js";
+import * as c from "../controllers/payment.controller.js";
+const router = Router();
+router.post("/callback/:kind", c.callback);
+router.use(authenticate);
+router.get("/", roles("customer", "admin"), c.list);
+router.post("/:id/start", roles("customer"), c.start);
+router.post("/:id/verify", roles("customer"), c.retry);
+export default router;
