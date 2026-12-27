@@ -1,0 +1,11 @@
+import { Router } from "express";
+import * as c from "../controllers/catalog.controller.js";
+import { authenticate, roles } from "../middlewares/auth.middleware.js";
+const router = Router();
+router.get("/public/:resource", c.listPublic);
+router.use("/admin", authenticate, roles("admin"));
+router.get("/admin/:resource", c.listAdmin);
+router.post("/admin/:resource", c.create);
+router.patch("/admin/:resource/:id", c.update);
+router.delete("/admin/:resource/:id", c.remove);
+export default router;
