@@ -1,0 +1,17 @@
+import { Router } from "express";
+import * as c from "../controllers/request.controller.js";
+import { authenticate, roles } from "../middlewares/auth.middleware.js";
+const router = Router();
+router.use(authenticate);
+router.get("/", c.list);
+router.post("/", roles("customer"), c.create);
+router.get("/:id", c.detail);
+router.post("/:id/approve", roles("admin"), c.approve);
+router.post("/:id/reject", roles("admin"), c.reject);
+router.post("/:id/cancel", roles("admin", "customer"), c.cancel);
+router.post("/:id/schedule", roles("operator"), c.schedule);
+router.post("/:id/collect", roles("operator"), c.collect);
+router.post("/:id/finalize", roles("operator"), c.finalize);
+router.post("/:id/recycle", roles("operator"), c.recycle);
+router.post("/:id/complete", roles("operator"), c.complete);
+export default router;
